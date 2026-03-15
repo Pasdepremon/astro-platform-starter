@@ -1,19 +1,931 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Markdown from '../components/Markdown.astro';
-
-const explainer = `
-An Astro website can go way beyond static pages - on the right platform.
-
-Netlify supports not only [Streaming SSR](https://docs.astro.build/en/guides/server-side-rendering/#html-streaming) and fast [Edge Middleware](https://docs.astro.build/en/guides/middleware/), but also [on-demand revalidation](https://www.netlify.com/blog/cache-tags-and-purge-api-on-netlify/) and [stale-while-revalidate](https://www.netlify.com/blog/swr-and-fine-grained-cache-control/). 
-Any page or data can be rebuilt only when needed, without site visitors ever getting a performance hit.
-`;
+// Portfolio – Océane Cosmao
 ---
 
-<Layout title="Welcome to Astro.">
-    <h1 class="mb-10">Netlify Platform Starter for Astro</h1>
-    <Markdown content={explainer} class="mb-10 text-lg" />
-    <p>
-        <a href="https://docs.netlify.com/frameworks/astro/" class="btn btn-lg sm:min-w-64">Read the Docs</a>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Océane Cosmao Marketing et Communication</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<style is:inline>
+  :root {
+    --cream: #F5F0E8;
+    --ink: #1A1410;
+    --taupe: #8B7355;
+    --sand: #C9B99A;
+    --blush: #E8D5C4;
+    --gold: #B8964A;
+    --light: #FAF7F2;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 24px 60px;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(245, 240, 232, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(139,115,85,0.15);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; font-weight: 600;
+    letter-spacing: 0.05em;
+    color: var(--ink); text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 40px; list-style: none; }
+  .nav-links a {
+    font-size: 12px; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--taupe);
+    text-decoration: none; transition: color 0.3s;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--ink); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    padding-top: 90px; position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -100px; right: -100px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(184,150,74,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 80px 60px 80px 80px;
+  }
+  .hero-tag {
+    font-size: 11px; letter-spacing: 0.25em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 28px; display: flex; align-items: center; gap: 12px;
+  }
+  .hero-tag::before { content: ''; width: 32px; height: 1px; background: var(--gold); }
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 6vw, 80px); font-weight: 300;
+    line-height: 1.05; letter-spacing: -0.01em; margin-bottom: 12px;
+  }
+  .hero-name em { font-style: italic; color: var(--taupe); }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(18px, 2vw, 24px); font-weight: 300;
+    color: var(--taupe); letter-spacing: 0.05em; margin-bottom: 36px;
+  }
+  .hero-bio {
+    font-size: 15px; line-height: 1.85; color: #4A3F32;
+    max-width: 460px; margin-bottom: 48px; font-weight: 300;
+  }
+  .hero-cta-group { display: flex; gap: 16px; align-items: center; }
+  .btn-primary {
+    background: var(--ink); color: var(--cream);
+    padding: 14px 32px; font-size: 12px;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    text-decoration: none; transition: all 0.3s;
+    border: 1px solid var(--ink);
+  }
+  .btn-primary:hover { background: transparent; color: var(--ink); }
+  .btn-secondary {
+    color: var(--taupe); font-size: 12px;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    text-decoration: none; border-bottom: 1px solid var(--sand);
+    padding-bottom: 2px; transition: color 0.3s, border-color 0.3s;
+  }
+  .btn-secondary:hover { color: var(--ink); border-color: var(--ink); }
+
+  .hero-right {
+    position: relative; display: flex;
+    align-items: center; justify-content: center;
+    padding: 60px; overflow: hidden;
+  }
+  .hero-visual {
+    width: 100%; max-width: 440px; aspect-ratio: 3/4;
+    background: linear-gradient(145deg, var(--blush) 0%, var(--sand) 60%, var(--taupe) 100%);
+    position: relative; overflow: hidden;
+  }
+  .hero-visual img {
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: center top;
+    display: block; transition: transform 0.6s ease;
+  }
+  .hero-visual:hover img { transform: scale(1.03); }
+  .hero-visual-inner {
+    position: absolute; inset: 24px;
+    border: 1px solid rgba(255,255,255,0.4);
+    pointer-events: none; z-index: 2;
+  }
+  .hero-visual::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0; height: 30%;
+    background: linear-gradient(to top, rgba(184,150,74,0.18) 0%, transparent 100%);
+    z-index: 1; pointer-events: none;
+  }
+  .hero-stats {
+    position: absolute; bottom: 60px; left: -20px;
+    background: var(--ink); color: var(--cream);
+    padding: 24px 28px; min-width: 200px; z-index: 10;
+  }
+  .stat-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px; font-weight: 300;
+    color: var(--gold); line-height: 1; margin-bottom: 4px;
+  }
+  .stat-label {
+    font-size: 11px; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--sand); font-weight: 300;
+  }
+  .hero-badge {
+    position: absolute; top: 80px; right: 40px;
+    background: var(--cream); border: 1px solid var(--sand);
+    padding: 16px 20px; text-align: center; z-index: 10;
+  }
+  .badge-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px; color: var(--gold); font-weight: 400; line-height: 1;
+  }
+  .badge-text {
+    font-size: 10px; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--taupe);
+    margin-top: 4px; font-weight: 300;
+  }
+
+  /* SECTIONS */
+  section { padding: 100px 80px; }
+  .section-header { margin-bottom: 70px; }
+  .section-eyebrow {
+    font-size: 11px; letter-spacing: 0.25em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 16px; display: flex; align-items: center; gap: 12px;
+  }
+  .section-eyebrow::before { content: ''; width: 28px; height: 1px; background: var(--gold); }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 4vw, 54px); font-weight: 300;
+    line-height: 1.1; letter-spacing: -0.01em;
+  }
+  .section-title em { font-style: italic; color: var(--taupe); }
+
+  /* EXPERTISE */
+  .expertise { background: var(--light); }
+  .expertise-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+  .expertise-card {
+    background: var(--cream); padding: 48px 40px;
+    transition: background 0.4s; cursor: default;
+    position: relative; overflow: hidden;
+  }
+  .expertise-card::after {
+    content: ''; position: absolute; bottom: 0; left: 0;
+    width: 0; height: 2px; background: var(--gold);
+    transition: width 0.4s ease;
+  }
+  .expertise-card:hover { background: var(--blush); }
+  .expertise-card:hover::after { width: 100%; }
+  .expertise-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px; font-weight: 300;
+    color: rgba(139,115,85,0.2); line-height: 1; margin-bottom: 20px;
+  }
+  .expertise-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 600; margin-bottom: 14px; letter-spacing: 0.01em;
+  }
+  .expertise-desc { font-size: 13.5px; line-height: 1.8; color: #5A4F42; font-weight: 300; }
+
+  /* EXPERIENCES (ACCORDION) */
+  #experience { background: var(--cream); }
+  .exp-accordion { display: flex; flex-direction: column; }
+  .exp-panel {
+    border-top: 1px solid rgba(139,115,85,0.2);
+    overflow: hidden;
+  }
+  .exp-panel:last-child { border-bottom: 1px solid rgba(139,115,85,0.2); }
+  .exp-trigger {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    padding: 36px 0;
+    cursor: pointer;
+    gap: 20px;
+    user-select: none;
+    transition: opacity 0.2s;
+  }
+  .exp-trigger:hover { opacity: 0.8; }
+  .exp-trigger-left { display: flex; flex-direction: column; gap: 6px; }
+  .exp-company {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px; font-weight: 600; letter-spacing: 0.01em;
+    transition: color 0.3s;
+  }
+  .exp-panel.open .exp-company { color: var(--gold); }
+  .exp-trigger-meta { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .exp-role {
+    font-size: 12px; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--gold); font-weight: 400;
+  }
+  .exp-sector { font-size: 12px; color: var(--taupe); font-weight: 300; }
+  .exp-trigger-right { display: flex; align-items: center; gap: 24px; }
+  .exp-kpi-preview { display: flex; gap: 24px; flex-wrap: wrap; }
+  .exp-kpi-preview .kpi-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px; font-weight: 400; color: var(--gold); line-height: 1;
+  }
+  .exp-kpi-preview .kpi-label {
+    font-size: 10px; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--taupe); font-weight: 300;
+  }
+  .exp-icon {
+    width: 36px; height: 36px; flex-shrink: 0;
+    border: 1px solid var(--sand); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.3s, border-color 0.3s;
+    position: relative;
+  }
+  .exp-panel.open .exp-icon { background: var(--ink); border-color: var(--ink); }
+  .exp-icon::before,
+  .exp-icon::after {
+    content: '';
+    position: absolute;
+    background: var(--taupe);
+    transition: background 0.3s, transform 0.35s, opacity 0.35s;
+  }
+  .exp-icon::before { width: 12px; height: 1px; }
+  .exp-icon::after  { width: 1px; height: 12px; }
+  .exp-panel.open .exp-icon::before,
+  .exp-panel.open .exp-icon::after { background: var(--cream); }
+  .exp-panel.open .exp-icon::after { transform: rotate(90deg); opacity: 0; }
+  .exp-body {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.45s cubic-bezier(0.4,0,0.2,1);
+  }
+  .exp-panel.open .exp-body { grid-template-rows: 1fr; }
+  .exp-body-inner {
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 60px;
+    padding-bottom: 0;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.35s 0.1s ease, transform 0.35s 0.1s ease, padding-bottom 0.45s;
+  }
+  .exp-panel.open .exp-body-inner {
+    opacity: 1;
+    transform: translateY(0);
+    padding-bottom: 48px;
+  }
+  .exp-meta { display: flex; flex-direction: column; gap: 8px; padding-top: 4px; }
+  .exp-photo {
+    width: 100%; max-width: 220px;
+    aspect-ratio: 3/4; overflow: hidden;
+    margin-top: 8px; position: relative;
+  }
+  .exp-photo img {
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: center top;
+    display: block; filter: grayscale(20%);
+    transition: filter 0.4s ease, transform 0.5s ease;
+  }
+  .exp-photo:hover img { filter: grayscale(0%); transform: scale(1.04); }
+  .exp-photo::after {
+    content: ''; position: absolute; inset: 0;
+    border: 1px solid rgba(184,150,74,0.3); pointer-events: none;
+  }
+  .exp-summary {
+    font-size: 15px; line-height: 1.85; color: #3A2F22;
+    margin-bottom: 28px; font-weight: 300;
+  }
+  .exp-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+  .tag {
+    font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+    background: var(--blush); color: var(--taupe); padding: 6px 14px; font-weight: 400;
+  }
+  .exp-kpis { display: flex; gap: 32px; flex-wrap: wrap; }
+  .kpi { display: flex; flex-direction: column; gap: 4px; }
+  .kpi-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px; font-weight: 400; color: var(--gold); line-height: 1;
+  }
+  .kpi-label {
+    font-size: 11px; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--taupe); font-weight: 300;
+  }
+  .exp-event-photo {
+    width: 100%; max-height: 280px;
+    overflow: hidden; margin-bottom: 28px; position: relative;
+  }
+  .exp-event-photo img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    transition: transform 0.5s ease;
+  }
+  .exp-event-photo:hover img { transform: scale(1.03); }
+  .exp-event-photo::after {
+    content: ''; position: absolute; inset: 0;
+    border: 1px solid rgba(184,150,74,0.25); pointer-events: none;
+  }
+  .exp-event-caption {
+    font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--taupe); margin-top: 10px; margin-bottom: 20px; font-weight: 300;
+  }
+
+  /* PHILOSOPHY */
+  .philosophy {
+    background: var(--ink); color: var(--cream);
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center; padding: 120px 80px;
+  }
+  .philosophy .section-eyebrow { color: var(--gold); }
+  .philosophy .section-eyebrow::before { background: var(--gold); }
+  .philosophy .section-title { color: var(--cream); }
+  .philosophy .section-title em { color: var(--sand); }
+  .philosophy-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px; font-style: italic; font-weight: 300;
+    line-height: 1.5; color: var(--sand);
+    padding-left: 28px; border-left: 2px solid var(--gold);
+  }
+  .philosophy-text {
+    font-size: 15px; line-height: 1.9;
+    color: rgba(245,240,232,0.7); font-weight: 300; margin-top: 32px;
+  }
+  .skills-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1px; background: rgba(201,185,154,0.15);
+  }
+  .skill-group { background: rgba(245,240,232,0.05); padding: 32px 28px; }
+  .skill-group-title {
+    font-size: 11px; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--gold); margin-bottom: 20px; font-weight: 400;
+  }
+  .skill-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .skill-list li {
+    font-size: 13px; color: rgba(245,240,232,0.75);
+    font-weight: 300; padding-left: 16px; position: relative;
+  }
+  .skill-list li::before {
+    content: '\2014'; position: absolute; left: 0;
+    color: var(--gold); font-size: 10px; top: 2px;
+  }
+
+  /* FORMATION */
+  .formation { background: var(--light); }
+  .formation-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+  .formation-card {
+    background: var(--cream); padding: 48px 36px;
+    position: relative; overflow: hidden;
+  }
+  .formation-card::before {
+    content: ''; position: absolute; top: 0; left: 0;
+    width: 3px; height: 0; background: var(--gold); transition: height 0.4s ease;
+  }
+  .formation-card:hover::before { height: 100%; }
+  .formation-year {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px; letter-spacing: 0.1em;
+    color: var(--gold); margin-bottom: 12px; font-weight: 400;
+  }
+  .formation-degree {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px; font-weight: 600; line-height: 1.2; margin-bottom: 10px;
+  }
+  .formation-school {
+    font-size: 13px; color: var(--taupe);
+    letter-spacing: 0.05em; margin-bottom: 16px; font-weight: 400;
+  }
+  .formation-desc { font-size: 13px; line-height: 1.7; color: #6A5F52; font-weight: 300; }
+
+  /* CONTACT */
+  .contact {
+    text-align: center; padding: 120px 80px;
+    position: relative; overflow: hidden;
+  }
+  .contact::before {
+    content: 'CONTACT';
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 200px; font-weight: 300;
+    color: rgba(139,115,85,0.06);
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap; pointer-events: none; letter-spacing: -0.05em;
+  }
+  .contact .section-eyebrow { justify-content: center; }
+  .contact .section-eyebrow::before { display: none; }
+  .contact-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 4vw, 50px); font-weight: 300;
+    line-height: 1.2; max-width: 600px; margin: 0 auto 48px;
+  }
+  .contact-subtitle em { font-style: italic; color: var(--taupe); }
+  .contact-info {
+    display: flex; justify-content: center;
+    gap: 48px; margin-bottom: 48px; flex-wrap: wrap;
+  }
+  .contact-item { display: flex; flex-direction: column; gap: 4px; }
+  .contact-label {
+    font-size: 10px; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--taupe); font-weight: 400;
+  }
+  .contact-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; color: var(--ink); font-weight: 400;
+    text-decoration: none; transition: color 0.3s;
+  }
+  .contact-value:hover { color: var(--gold); }
+
+  footer {
+    background: var(--ink); color: rgba(245,240,232,0.4);
+    padding: 32px 80px; display: flex;
+    justify-content: space-between; align-items: center;
+    font-size: 12px; letter-spacing: 0.05em;
+  }
+  footer span { color: var(--sand); font-family: 'Cormorant Garamond', serif; font-size: 16px; }
+
+  /* ANIMATIONS */
+  .fade-in {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 20px 24px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 40px 24px; }
+    section { padding: 70px 24px; }
+    .expertise-grid, .formation-grid { grid-template-columns: 1fr; }
+    .philosophy { grid-template-columns: 1fr; padding: 80px 24px; }
+    footer { flex-direction: column; gap: 12px; text-align: center; }
+    .exp-body-inner { grid-template-columns: 1fr; gap: 20px; }
+    .exp-kpi-preview { display: none; }
+    .exp-trigger { padding: 28px 0; }
+    .exp-company { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#">Océane Cosmao</a>
+  <ul class="nav-links">
+    <li><a href="#expertise">Expertise</a></li>
+    <li><a href="#experience">Expériences</a></li>
+    <li><a href="#philosophie">Approche</a></li>
+    <li><a href="#formation">Formation</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="padding: 90px 0 0;">
+  <div class="hero-left">
+    <div class="hero-tag">Disponible pour de nouvelles opportunités</div>
+    <h1 class="hero-name">Océane<br><em>Cosmao</em></h1>
+    <div class="hero-title">Chargée de Marketing Digital et Communication</div>
+    <p class="hero-bio">
+      Je ne fais pas de la communication pour qu'elle soit jolie. Je la construis pour qu'elle performe. De la stratégie omnicanale au brand building, du social media à l'événementiel, j'interviens sur des projets à fort enjeu, en B2C comme en B2B, avec autant d'appétit pour les chiffres que pour les idées. Ce qui m'anime vraiment, c'est de transformer une prise de parole en résultat concret et mesurable.
     </p>
-</Layout>
+    <div class="hero-cta-group">
+      <a href="#contact" class="btn-primary">Travaillons ensemble</a>
+      <a href="#experience" class="btn-secondary">Voir mes projets</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-visual">
+      <img src="https://i.ibb.co/21ssn7jT/20250115-150942-removebg-preview.png" alt="Océane Cosmao" loading="eager" />
+      <div class="hero-visual-inner"></div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-number">+53%</div>
+      <div class="stat-label">Croissance audience Instagram et TikTok</div>
+    </div>
+    <div class="hero-badge">
+      <div class="badge-number">48</div>
+      <div class="badge-text">Collaborations<br>influenceurs</div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERTISE -->
+<section class="expertise" id="expertise">
+  <div class="section-header fade-in">
+    <div class="section-eyebrow">Domaines d'expertise</div>
+    <h2 class="section-title">Ce que je fais<br><em>et comment je le fais</em></h2>
+  </div>
+  <div class="expertise-grid">
+    <div class="expertise-card fade-in">
+      <div class="expertise-number">01</div>
+      <div class="expertise-name">Stratégie digitale omnicanale</div>
+      <p class="expertise-desc">Je conçois et pilote des stratégies qui font travailler tous les canaux ensemble. Réseaux sociaux, SEO, e-commerce, email, terrain. Chaque point de contact amplifie le suivant.</p>
+    </div>
+    <div class="expertise-card fade-in">
+      <div class="expertise-number">02</div>
+      <div class="expertise-name">Social Media et Content</div>
+      <p class="expertise-desc">Je construis des lignes éditoriales qui ont une vraie personnalité. Photo, vidéo, copy, community management, je crée des contenus qui engagent réellement et des communautés qui restent.</p>
+    </div>
+    <div class="expertise-card fade-in">
+      <div class="expertise-number">03</div>
+      <div class="expertise-name">Branding et Storytelling</div>
+      <p class="expertise-desc">Du positionnement à la prise de parole, je donne à chaque marque une voix qui lui appartient vraiment. Une identité forte, c'est ce qui fait qu'on reconnaît une marque avant même de lire son nom.</p>
+    </div>
+    <div class="expertise-card fade-in">
+      <div class="expertise-number">04</div>
+      <div class="expertise-name">Campagnes et Performance</div>
+      <p class="expertise-desc">Je pilote des campagnes publicitaires sur Meta et Google, je suis les KPI et j'optimise en continu. La créativité sans la rigueur ne suffit pas.</p>
+    </div>
+    <div class="expertise-card fade-in">
+      <div class="expertise-number">05</div>
+      <div class="expertise-name">Événementiel et Relations Partenaires</div>
+      <p class="expertise-desc">Je coordonne des événements de A à Z. Soirées VIP, ateliers, lancements produits, conférences. Je négocie et gère des partenariats avec des artistes et des influenceurs.</p>
+    </div>
+    <div class="expertise-card fade-in">
+      <div class="expertise-number">06</div>
+      <div class="expertise-name">Communication B2B et Corporate</div>
+      <p class="expertise-desc">Je rends accessible ce qui est technique et complexe. Newsletters internes, supports commerciaux, vulgarisation de sujets financiers ou liés à l'IA, je sais parler à des audiences exigeantes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCES (ACCORDION) -->
+<section id="experience">
+  <div class="section-header fade-in">
+    <div class="section-eyebrow">Parcours professionnel</div>
+    <h2 class="section-title">Des résultats concrets<br><em>dans des univers variés</em></h2>
+  </div>
+
+  <div class="exp-accordion">
+
+    <!-- Fragrance Passion -->
+    <div class="exp-panel open fade-in">
+      <div class="exp-trigger" role="button" tabindex="0" aria-expanded="true">
+        <div class="exp-trigger-left">
+          <div class="exp-company">Fragrance Passion</div>
+          <div class="exp-trigger-meta">
+            <div class="exp-role">Community Manager</div>
+            <div class="exp-sector">Retail parfumerie · B2C</div>
+          </div>
+        </div>
+        <div class="exp-trigger-right">
+          <div class="exp-kpi-preview">
+            <div class="kpi"><span class="kpi-value">+53%</span><span class="kpi-label">Abonnés</span></div>
+            <div class="kpi"><span class="kpi-value">48</span><span class="kpi-label">Collabs</span></div>
+          </div>
+          <div class="exp-icon"></div>
+        </div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-body-inner">
+          <div class="exp-meta">
+            <div class="exp-event-photo" style="max-height:320px; margin-bottom:0;">
+              <img src="https://i.ibb.co/tpgjptHk/calendrier.jpg" alt="Calendrier de l'avent Fragrance Passion" loading="lazy" />
+            </div>
+            <p class="exp-event-caption" style="margin-top:10px;">Calendrier de l'avent créé pour Fragrance Passion</p>
+          </div>
+          <div class="exp-content">
+            <p class="exp-summary">
+              J'ai pris en charge la stratégie digitale complète d'une chaîne de huit parfumeries. J'ai construit une communauté engagée sur Instagram et TikTok, repensé le parcours client en ligne via Shopify et adapté la communication à chaque point de vente. En parallèle, j'ai orchestré une soixantaine de collaborations avec des artistes et influenceurs, et organisé des événements en boutique qui sont devenus de véritables rendez-vous pour la clientèle.
+            </p>
+            <div class="exp-actions">
+              <span class="tag">Social Media</span>
+              <span class="tag">SEO</span>
+              <span class="tag">Shopify</span>
+              <span class="tag">Événementiel</span>
+              <span class="tag">Influenceurs</span>
+              <span class="tag">Communication locale</span>
+            </div>
+            <div class="exp-kpis">
+              <div class="kpi"><span class="kpi-value">+53%</span><span class="kpi-label">Abonnés IG et TikTok</span></div>
+              <div class="kpi"><span class="kpi-value">+25%</span><span class="kpi-label">Trafic web</span></div>
+              <div class="kpi"><span class="kpi-value">48</span><span class="kpi-label">Collaborations</span></div>
+              <div class="kpi"><span class="kpi-value">8</span><span class="kpi-label">Boutiques animées</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Accenture -->
+    <div class="exp-panel fade-in">
+      <div class="exp-trigger" role="button" tabindex="0" aria-expanded="false">
+        <div class="exp-trigger-left">
+          <div class="exp-company">Accenture</div>
+          <div class="exp-trigger-meta">
+            <div class="exp-role">Community Manager</div>
+            <div class="exp-sector">Consulting · B2B</div>
+          </div>
+        </div>
+        <div class="exp-trigger-right">
+          <div class="exp-kpi-preview">
+            <div class="kpi"><span class="kpi-value">+30%</span><span class="kpi-label">Interactions</span></div>
+            <div class="kpi"><span class="kpi-value">92%</span><span class="kpi-label">Satisfaction</span></div>
+          </div>
+          <div class="exp-icon"></div>
+        </div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-body-inner">
+          <div class="exp-meta">
+            <div class="exp-photo">
+              <img src="https://i.ibb.co/zVX0wScm/20250408-161324-removebg-preview.png" alt="Océane Cosmao chez Accenture" loading="lazy" />
+            </div>
+          </div>
+          <div class="exp-content">
+            <div class="exp-event-photo">
+              <img src="https://i.ibb.co/21XV0yGj/image-10.png" alt="Événement interne Accenture" loading="lazy" />
+            </div>
+            <p class="exp-event-caption">Événement interne organisé chez Accenture</p>
+            <p class="exp-summary">
+              Dans l'un des cabinets de conseil les plus exigeants au monde, j'ai pris en charge la communication interne à destination de milliers de collaborateurs. Rendre accessible et engageante une information très technique, notamment autour des projets d'intelligence artificielle, c'était le cœur de ma mission. J'ai conçu des newsletters, produit des contenus digitaux et animé un calendrier d'événements internes qui a profondément changé la culture de partage au sein des équipes.
+            </p>
+            <div class="exp-actions">
+              <span class="tag">Com. interne</span>
+              <span class="tag">Newsletter</span>
+              <span class="tag">IA et Tech</span>
+              <span class="tag">Événementiel corporate</span>
+              <span class="tag">Vulgarisation</span>
+            </div>
+            <div class="exp-kpis">
+              <div class="kpi"><span class="kpi-value">+30%</span><span class="kpi-label">Taux d'interactions</span></div>
+              <div class="kpi"><span class="kpi-value">+25%</span><span class="kpi-label">Engagement</span></div>
+              <div class="kpi"><span class="kpi-value">92%</span><span class="kpi-label">Satisfaction collaborateurs</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Renti Immo -->
+    <div class="exp-panel fade-in">
+      <div class="exp-trigger" role="button" tabindex="0" aria-expanded="false">
+        <div class="exp-trigger-left">
+          <div class="exp-company">Renti Immo</div>
+          <div class="exp-trigger-meta">
+            <div class="exp-role">Chargée de Communication</div>
+            <div class="exp-sector">Immobilier · B2B</div>
+          </div>
+        </div>
+        <div class="exp-trigger-right">
+          <div class="exp-kpi-preview">
+            <div class="kpi"><span class="kpi-value">+500</span><span class="kpi-label">Abonnés</span></div>
+            <div class="kpi"><span class="kpi-value">&gt;5%</span><span class="kpi-label">Engagement</span></div>
+          </div>
+          <div class="exp-icon"></div>
+        </div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-body-inner">
+          <div class="exp-meta"></div>
+          <div class="exp-content">
+            <p class="exp-summary">
+              Au sein d'une structure immobilière en pleine croissance, j'ai construit la stratégie marketing B2B de zéro. Création de tous les supports, vulgarisation des informations juridiques et financières pour les investisseurs, coordination avec les partenaires bancaires. Cette expérience m'a appris à m'approprier des sujets complexes pour les rendre lisibles et convaincants, même pour un public non initié.
+            </p>
+            <div class="exp-actions">
+              <span class="tag">Marketing B2B</span>
+              <span class="tag">Content création</span>
+              <span class="tag">Newsletter</span>
+              <span class="tag">KPI et Analytics</span>
+              <span class="tag">Partenariats bancaires</span>
+            </div>
+            <div class="exp-kpis">
+              <div class="kpi"><span class="kpi-value">+500</span><span class="kpi-label">Abonnés acquis</span></div>
+              <div class="kpi"><span class="kpi-value">&gt;5%</span><span class="kpi-label">Taux d'engagement</span></div>
+              <div class="kpi"><span class="kpi-value">+50</span><span class="kpi-label">Visuels et vidéos produits</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CJ Finance Invest -->
+    <div class="exp-panel fade-in">
+      <div class="exp-trigger" role="button" tabindex="0" aria-expanded="false">
+        <div class="exp-trigger-left">
+          <div class="exp-company">CJ Finance Invest</div>
+          <div class="exp-trigger-meta">
+            <div class="exp-role">Chargée Marketing</div>
+            <div class="exp-sector">Finance et Investissement · B2B</div>
+          </div>
+        </div>
+        <div class="exp-trigger-right">
+          <div class="exp-kpi-preview">
+            <div class="kpi"><span class="kpi-value">+35%</span><span class="kpi-label">Visibilité</span></div>
+            <div class="kpi"><span class="kpi-value">+20%</span><span class="kpi-label">Conversion</span></div>
+          </div>
+          <div class="exp-icon"></div>
+        </div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-body-inner">
+          <div class="exp-meta"></div>
+          <div class="exp-content">
+            <p class="exp-summary">
+              J'ai créé la stratégie de communication d'une société financière dans un environnement très réglementé. Conception de tous les supports, plaquettes, infographies, newsletters, mise en place d'une veille concurrentielle structurée et analyse fine du marché. Ce poste m'a confirmé une conviction forte. Dans les secteurs où la confiance prime, la communication doit être irréprochable pour convaincre.
+            </p>
+            <div class="exp-actions">
+              <span class="tag">Stratégie de marque</span>
+              <span class="tag">Supports commerciaux</span>
+              <span class="tag">Veille concurrentielle</span>
+              <span class="tag">Produits financiers</span>
+              <span class="tag">Lead nurturing</span>
+            </div>
+            <div class="exp-kpis">
+              <div class="kpi"><span class="kpi-value">+35%</span><span class="kpi-label">Visibilité digitale</span></div>
+              <div class="kpi"><span class="kpi-value">+20%</span><span class="kpi-label">Conversion leads entrants</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section class="philosophy" id="philosophie">
+  <div>
+    <div class="section-header" style="margin-bottom: 40px;">
+      <div class="section-eyebrow">Mon approche</div>
+      <h2 class="section-title" style="color: var(--cream);">Créer,<br><em>mesurer,</em><br>performer.</h2>
+    </div>
+    <p class="philosophy-quote">
+      La communication n'est pas une décoration. C'est un levier de croissance et chaque action doit pouvoir se mesurer.
+    </p>
+    <p class="philosophy-text">
+      Je travaille à l'intersection de la créativité et de la data. Mes stratégies sont ancrées dans les vrais objectifs business de mes clients, exécutées avec rigueur et nourries d'une curiosité constante pour ce qui émerge. Que ce soit sur un réseau social, en boutique, dans une newsletter ou lors d'un événement, chaque point de contact est une chance de créer quelque chose de durable.
+    </p>
+  </div>
+  <div>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <div class="skill-group-title">Stratégie et Marketing</div>
+        <ul class="skill-list">
+          <li>Stratégie omnicanale B2C et B2B</li>
+          <li>Marketing digital et ROI</li>
+          <li>Branding et storytelling</li>
+          <li>SEO et rédaction web</li>
+          <li>Google Ads et Meta Ads</li>
+          <li>E-commerce Shopify</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Création et Production</div>
+        <ul class="skill-list">
+          <li>Social media management</li>
+          <li>Content marketing</li>
+          <li>Ligne éditoriale</li>
+          <li>Production visuelle et vidéo</li>
+          <li>Newsletters et copywriting</li>
+          <li>Supports commerciaux</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Pilotage et Analytics</div>
+        <ul class="skill-list">
+          <li>Suivi et analyse des KPI</li>
+          <li>Gestion de projet</li>
+          <li>Optimisation des campagnes</li>
+          <li>Veille concurrentielle</li>
+          <li>Reporting et dashboards</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Soft Skills</div>
+        <ul class="skill-list">
+          <li>Leadership et autonomie</li>
+          <li>Créativité et innovation</li>
+          <li>Sens de la négociation</li>
+          <li>Adaptabilité et réactivité</li>
+          <li>Aisance relationnelle</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORMATION -->
+<section class="formation" id="formation">
+  <div class="section-header fade-in">
+    <div class="section-eyebrow">Formation</div>
+    <h2 class="section-title">Des bases solides,<br><em>une vision large</em></h2>
+  </div>
+  <div class="formation-grid">
+    <div class="formation-card fade-in">
+      <div class="formation-year">Master · Ynov Campus</div>
+      <div class="formation-degree">Manager de la Communication et du Marketing</div>
+      <div class="formation-school">Nantes · Bac+5</div>
+      <p class="formation-desc">Une formation avancée qui m'a permis de maîtriser la stratégie de communication dans toute sa complexité. Management d'équipes, développement de marque et pilotage de projets dans des environnements très compétitifs.</p>
+    </div>
+    <div class="formation-card fade-in">
+      <div class="formation-year">Licence · La Business School</div>
+      <div class="formation-degree">Chef de projet Marketing et Communication</div>
+      <div class="formation-school">Paris · Bac+3</div>
+      <p class="formation-desc">C'est là que j'ai posé les fondations solides du marketing digital et de la gestion de projet. Une approche résolument orientée pratique, avec des cas concrets et des stages qui m'ont confrontée très tôt aux réalités du terrain.</p>
+    </div>
+    <div class="formation-card fade-in">
+      <div class="formation-year">BTS TC · Brest</div>
+      <div class="formation-degree">Technicien Commercial</div>
+      <div class="formation-school">Brest · Bac+2</div>
+      <p class="formation-desc">Un socle commercial qui me sert encore au quotidien. Techniques de vente, relation client, négociation, cette formation a forgé mon sens du partenariat et ma capacité naturelle à convaincre.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-eyebrow fade-in">Prise de contact</div>
+  <h2 class="contact-subtitle fade-in">Prête à faire performer<br><em>votre communication</em></h2>
+  <div class="contact-info fade-in">
+    <div class="contact-item">
+      <span class="contact-label">Email</span>
+      <a href="mailto:cosmaooceane@gmail.com" class="contact-value">cosmaooceane@gmail.com</a>
+    </div>
+    <div class="contact-item">
+      <span class="contact-label">Téléphone</span>
+      <a href="tel:+33699544213" class="contact-value">06 99 54 42 13</a>
+    </div>
+    <div class="contact-item">
+      <span class="contact-label">Localisation</span>
+      <span class="contact-value" style="cursor:default;">France · Remote OK</span>
+    </div>
+  </div>
+  <a href="mailto:cosmaooceane@gmail.com" class="btn-primary fade-in" style="display:inline-block;">M'écrire directement</a>
+</section>
+
+<footer>
+  <span>Océane Cosmao</span>
+  <div>Portfolio Marketing Digital et Communication</div>
+  <div>2025 · Tous droits réservés</div>
+</footer>
+
+<script is:inline>
+  // Fade-in observer
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), 80 * i);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Active nav
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(sec => {
+      if (window.scrollY >= sec.offsetTop - 200) current = sec.getAttribute('id');
+    });
+    navLinks.forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+  });
+
+  // Accordion
+  document.querySelectorAll('.exp-trigger').forEach(trigger => {
+    const panel = trigger.closest('.exp-panel');
+
+    const toggle = () => {
+      const isOpen = panel.classList.contains('open');
+
+      document.querySelectorAll('.exp-panel.open').forEach(p => {
+        p.classList.remove('open');
+        p.querySelector('.exp-trigger').setAttribute('aria-expanded', 'false');
+      });
+
+      if (!isOpen) {
+        panel.classList.add('open');
+        trigger.setAttribute('aria-expanded', 'true');
+
+        setTimeout(() => {
+          const top = panel.getBoundingClientRect().top + window.scrollY - 100;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }, 60);
+      }
+    };
+
+    trigger.addEventListener('click', toggle);
+    trigger.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+    });
+  });
+</script>
+
+</body>
+</html>
